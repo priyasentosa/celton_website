@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celton Semiconductors | Architecting Intelligent Silicon</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --text-gradient: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+      --dark-bg: #0a0e27;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --text-primary: #ffffff;
+      --text-secondary: #a8b2d1;
+      --accent: #64ffda;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--dark-bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ========= NAVIGATION ========= */
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(10,14,39,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.3s ease;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, #00D4AA 0%, #0056b3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .logo svg {
+      width: 30px;
+      height: 30px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: 0.3s;
+      position: relative;
+    }
+    .nav-links a:hover {
+      color: #00D4AA;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #00D4AA;
+      transition: width 0.3s;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ========= HERO (Centered) ========= */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(45deg, #0A0E27, #1a1a2e);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(0, 212, 170, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(74, 144, 226, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(107, 70, 193, 0.1) 0%, transparent 50%);
+      animation: pulse 10s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.7;} }
+    .hero-centered {
+      max-width: 900px;
+      z-index: 2;
+      position: relative;
+    }
+    .hero-centered h1 {
+      font-size: 3.5rem;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #00D4AA 0%, #0056b3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-centered p {
+      font-size: 1.3rem;
+      color: #94A3B8;
+      margin-bottom: 2rem;
+    }
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #00D4AA 0%, #0056b3 100%);
+      color: white;
+      box-shadow: 0 10px 30px rgba(0, 212, 170, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(0, 212, 170, 0.4);
+    }
+    .btn-secondary {
+      border: 2px solid #00D4AA;
+      color: #00D4AA;
+      background: transparent;
+    }
+    .btn-secondary:hover {
+      background: #00D4AA;
+      color: #0A0E27;
+    }
+
+    @media (max-width: 768px) {
+      .hero-centered h1 { font-size: 2.5rem; }
+      .hero-centered p { font-size: 1.1rem; }
+      .cta-buttons { flex-direction: column; align-items: center; }
+      .btn { width: 100%; max-width: 300px; }
+    }
+
+    /* ========= TRIAD (from cs2) ========= */
+    .section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      text-align: center;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .platforms {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .platform-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 2.5rem;
+      transition: all 0.3s ease;
+    }
+    .platform-card:hover { transform: translateY(-10px); }
+    .platform-icon {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 1.5rem;
+      background: var(--primary-gradient);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .platform-name {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, #667eea, #f093fb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .platform-subtitle {
+      color: var(--accent);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .platform-description {
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    /* ========= VISION ========= */
+    .vision-content {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 3rem;
+    }
+    .vision-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .vision-item {
+      padding: 1.5rem;
+      background: rgba(255,255,255,0.02);
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .vision-item h3 {
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    /* ========= FOOTER ========= */
+    footer {
+      background: rgba(10,14,39,0.95);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-top: 5rem;
+    }
+    .footer-content { max-width: 1200px; margin: 0 auto; }
+    .footer-tagline {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== Navigation ===== -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00D4AA" />
+              <stop offset="100%" stop-color="#0056b3" />
+            </linearGradient>
+          </defs>
+          <rect x="10" y="10" width="80" height="80" rx="15" fill="none" stroke="url(#logoGradient)" stroke-width="3"/>
+          <circle cx="35" cy="35" r="8" fill="url(#logoGradient)"/>
+          <circle cx="65" cy="35" r="8" fill="url(#logoGradient)"/>
+          <circle cx="35" cy="65" r="8" fill="url(#logoGradient)"/>
+          <circle cx="65" cy="65" r="8" fill="url(#logoGradient)"/>
+        </svg>
+        CELTON
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#platforms">Platforms</a></li>
+        <li><a href="#vision">Vision</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== Centered Hero Section ===== -->
+  <section class="hero" id="home">
+    <div class="hero-centered">
+      <h1>Accelerating Silicon Innovation Through 
+        <span class="gradient-text">Artificial Intelligence</span>
+      </h1>
+      <p>
+        Celton Semiconductors is revolutionizing the future of power electronics 
+        and chip design with cutting-edge AI technology
+      </p>
+      <div class="cta-buttons">
+        <a href="#platforms" class="btn btn-primary">Discover Our Solutions</a>
+        <a href="#contact" class="btn btn-secondary">Partner With Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Triad Section ===== -->
+  <section class="section" id="platforms">
+    <h2 class="section-title">The Celton Triad</h2>
+    <div class="platforms">
+      <div class="platform-card">
+        <div class="platform-icon">🧠</div>
+        <h3 class="platform-name">falcon.ai</h3>
+        <p class="platform-subtitle">Cognitive Intelligence Engine</p>
+        <p class="platform-description">
+          Our cognitive knowledge modeling system revolutionizes semiconductor expertise transfer.
+          By creating AI-powered digital twins of complex chip architectures and experiential learning
+          environments, we're building the infrastructure to accelerate human-AI collaboration in
+          semiconductor innovation.
+        </p>
+      </div>
+
+      <div class="platform-card">
+        <div class="platform-icon">⚡</div>
+        <h3 class="platform-name">nexus.ai</h3>
+        <p class="platform-subtitle">Design Intelligence Architecture</p>
+        <p class="platform-description">
+          Every design begins with machine learning at its core. We don't just make chips that run AI—we
+          use AI to revolutionize how chips themselves are designed, tested, and optimized.
+        </p>
+      </div>
+
+      <div class="platform-card">
+        <div class="platform-icon">☀️</div>
+        <h3 class="platform-name">helios.ai</h3>
+        <p class="platform-subtitle">Intelligent Chip Development</p>
+        <p class="platform-description">
+          Our chips achieve breakthrough PPA metrics by exploring millions of design possibilities beyond human limits.
+          Our initial focus: next-generation power semiconductors for energy systems—from EV charging to grid-scale storage.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Vision Section ===== -->
+  <section class="section" id="vision">
+    <h2 class="section-title">The Celton Vision</h2>
+    <div class="vision-content">
+      <p style="font-size:1.2rem; line-height:1.8; margin-bottom:2rem;">
+        While others add AI as an afterthought, we've built our entire semiconductor practice around
+        machine intelligence. Our chips don't just process data—they learn, adapt, and optimize themselves.
+      </p>
+      <div class="vision-grid">
+        <div class="vision-item">
+          <h3>Edge Computing</h3>
+          <p>Enabling intelligent processing at the source, reducing latency and enhancing privacy with
+            AI-native silicon designed for edge applications.</p>
+        </div>
+        <div class="vision-item">
+          <h3>Datacenter Acceleration</h3>
+          <p>Powering the next generation of AI workloads with semiconductors that adapt and optimize
+            for maximum computational efficiency.</p>
+        </div>
+        <div class="vision-item">
+          <h3>Energy Systems</h3>
+          <p>Revolutionary power semiconductors for EV charging, grid-scale storage, and renewable
+            energy systems with unmatched optimization.</p>
+        </div>
+      </div>
+      <p style="font-size:1.1rem; line-height:1.8; margin-top:2rem; text-align:center; color:var(--accent);">
+        We're revolutionizing every layer of the semiconductor stack—from cognitive knowledge systems
+        to autonomous design to intelligent optimization.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer id="contact">
+    <div class="footer-content">
+      <p class="footer-tagline">Building the cognitive infrastructure for tomorrow</p>
+      <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+        Transforming silicon through intelligence. Transforming intelligence through silicon.
+      </p>
+      <p style="color: var(--text-secondary);">
+        © 2025 Celton Semiconductors. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===== Scripts ===== -->
+  <script>
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Fade-in for platform cards
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.platform-card').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(30px)';
+      card.style.transition = 'all 0.6s ease';
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>
